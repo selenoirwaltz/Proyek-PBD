@@ -24,12 +24,14 @@ class PenerimaanController extends Controller
         $request->validate(['idpengadaan' => 'required|integer']);
 
         try {
-            $id = DB::transaction(function () use ($request) {
-                DB::statement('CALL sp_insert_penerimaan (?, ?)', [$request->idpengadaan, session('auth.iduser')]);
-                return DB::selectOne('SELECT LAST_INSERT_ID() AS id')->id;
-            });
+            $hasil = DB::select('CALL sp_insert_penerimaan (?, ?)', [$request->idpengadaan, session('auth.iduser')]);
+            $id = DB::selectOne('SELECT LAST_INSERT_ID() AS id')->id;
         } catch (\Throwable $e) {
             return back()->withInput()->withErrors(['idpengadaan' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withInput()->withErrors(['idpengadaan' => $hasil[0]->pesan]);
         }
 
         return redirect()->route('penerimaan.show', $id)->with('success', 'Penerimaan dibuat, silakan isi barang yang diterima');
@@ -56,9 +58,13 @@ class PenerimaanController extends Controller
         ]);
 
         try {
-            DB::statement('CALL sp_insert_detail_penerimaan (?, ?, ?)', [$id, $request->idbarang, $request->jumlah]);
+            $hasil = DB::select('CALL sp_insert_detail_penerimaan (?, ?, ?)', [$id, $request->idbarang, $request->jumlah]);
         } catch (\Throwable $e) {
             return back()->withInput()->withErrors(['jumlah' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withInput()->withErrors(['jumlah' => $hasil[0]->pesan]);
         }
 
         return back()->with('success', 'Barang diterima dan stok bertambah');

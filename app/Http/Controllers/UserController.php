@@ -91,9 +91,13 @@ class UserController extends Controller
         }
 
         try {
-            DB::statement('CALL sp_deleteuser (?)', [$id]);
+            $hasil = DB::select('CALL sp_deleteuser (?)', [$id]);
         } catch (\Throwable $e) {
             return back()->withErrors(['db' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withErrors(['db' => $hasil[0]->pesan]);
         }
 
         return redirect()->route('user.index')->with('success', 'User berhasil dihapus');

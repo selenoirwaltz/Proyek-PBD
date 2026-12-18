@@ -60,9 +60,13 @@ class SatuanController extends Controller
     public function destroy(string $id)
     {
         try {
-            DB::statement('CALL sp_deletesatuan (?)', [$id]);
+            $hasil = DB::select('CALL sp_deletesatuan (?)', [$id]);
         } catch (\Throwable $e) {
             return back()->withErrors(['db' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withErrors(['db' => $hasil[0]->pesan]);
         }
 
         return redirect()->route('satuan.index')->with('success', 'Satuan berhasil dihapus');

@@ -1,12 +1,23 @@
 :root {
-    --bg: #fff6f4;
-    --surface: #fff;
-    --head: #fdeeea;
-    --line: #f3e1dc;
-    --ink: #2a1f1c;
-    --soft: #7b6a64;
-    --brand: #c8a48b;
-    --tint: #f0dfd6;
+    color-scheme: dark;
+    --bg: #7e6c63;
+    --surface: #6a5448;
+    --head: #6f584c;
+    --line: #80695c;
+    --ink: #fbf1ea;
+    --soft: #e6d5ca;
+    --brand: #e8bfa5;
+    --on-brand: #3a2418;
+    --brand-hover: #f2d0ba;
+    --tint: #735b4f;
+    --nav: #46352d78;
+    --field: #4a3a32;
+    --field-line: #9a8173;
+    --err-bg: #5e2b31;
+    --err-ink: #ffc9ce;
+    --err-line: #a85d66;
+    --row-line: #f1e3db;
+    --row-hover: #fbece5;
 }
 * {
     box-sizing: border-box;
@@ -34,7 +45,7 @@ a {
     padding: 0 26px;
     height: 60px;
     border-bottom: 1px solid var(--line);
-    background: var(--bg);
+    background: var(--nav);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -67,7 +78,7 @@ a {
 }
 .nav-link.active {
     background: var(--brand);
-    color: #fff;
+    color: var(--on-brand);
     font-weight: 600;
 }
 
@@ -81,7 +92,7 @@ a {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
-    box-shadow: 0 10px 28px rgba(122, 92, 72, 0.14);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     display: none;
 }
 .menu::before {
@@ -133,11 +144,11 @@ a {
     padding: 9px 16px;
     border-radius: 9px;
     background: var(--brand);
-    color: #fff;
+    color: var(--on-brand);
     font-weight: 600;
 }
 .btn:hover {
-    background: #a9806a;
+    background: var(--brand-hover);
 }
 
 .flash {
@@ -147,8 +158,8 @@ a {
     background: var(--tint);
 }
 .flash.error {
-    background: #fde2e4;
-    color: #b3202e;
+    background: var(--err-bg);
+    color: var(--err-ink);
 }
 
 .card {
@@ -176,10 +187,10 @@ table.data th {
 }
 table.data td {
     padding: 14px 16px;
-    border-top: 1px solid #fbefec;
+    border-top: 1px solid var(--row-line);
 }
 table.data tbody tr:hover td {
-    background: #fffaf8;
+    background: var(--row-hover);
 }
 .right {
     text-align: right !important;
@@ -213,7 +224,7 @@ table.data tbody tr:hover td {
     color: var(--ink);
 }
 .act button:hover {
-    color: #b3202e;
+    color: var(--err-ink);
 }
 
 @media (max-width: 720px) {
@@ -267,11 +278,11 @@ body.guest {
 }
 .auth-form input {
     padding: 10px 12px;
-    border: 1px solid #d9c6bd;
+    border: 1px solid var(--field-line);
     border-radius: 9px;
     font: inherit;
     color: var(--ink);
-    background: #fff;
+    background: var(--field);
 }
 .auth-form input:focus {
     outline: 2px solid var(--brand);
@@ -285,7 +296,7 @@ body.guest {
     margin-top: 4px;
 }
 .field-error {
-    color: #b3202e;
+    color: var(--err-ink);
     font-size: 12px;
     margin-top: -6px;
 }
@@ -352,11 +363,11 @@ body.guest {
 .inline-form select,
 input.qty {
     padding: 9px 12px;
-    border: 1px solid #d9c6bd;
+    border: 1px solid var(--field-line);
     border-radius: 9px;
     font: inherit;
     color: var(--ink);
-    background: #fff;
+    background: var(--field);
 }
 .form-box input:focus,
 .form-box select:focus,
@@ -385,13 +396,13 @@ button.btn,
     cursor: pointer;
     font: inherit;
     font-weight: 600;
-    color: #fff;
+    color: var(--on-brand);
     background: var(--brand);
     padding: 9px 16px;
     border-radius: 9px;
 }
 button.btn:hover {
-    background: #a9806a;
+    background: var(--brand-hover);
 }
 .btn-link {
     color: var(--soft);
@@ -401,9 +412,9 @@ button.btn:hover {
     color: var(--ink);
 }
 .btn-danger {
-    border: 1px solid #e7b8bd;
-    background: #fff;
-    color: #b3202e;
+    border: 1px solid var(--err-line);
+    background: transparent;
+    color: var(--err-ink);
     padding: 9px 16px;
     border-radius: 9px;
     font: inherit;
@@ -411,7 +422,7 @@ button.btn:hover {
     cursor: pointer;
 }
 .btn-danger:hover {
-    background: #fde2e4;
+    background: var(--err-bg);
 }
 .inline-form {
     display: flex;
@@ -421,7 +432,7 @@ button.btn:hover {
     margin: 0 0 12px;
 }
 .field-error {
-    color: #b3202e;
+    color: var(--err-ink);
     font-size: 12px;
     margin-top: -6px;
 }
@@ -445,4 +456,37 @@ dl.info dt {
 dl.info dd {
     margin: 2px 0 0;
     font-weight: 500;
+}
+
+/* ---------- Kotak terang di atas halaman gelap ---------- */
+.card,
+.auth-box,
+.form-box,
+dl.info {
+    --ink: #2a1f1c;
+    --soft: #66524b;
+    --line: #ecd9cf;
+    --head: #f3e1d8;
+    --tint: #f3e1d8;
+    --row-line: #f1e3db;
+    --row-hover: #fbece5;
+    --field: #ffffff;
+    --field-line: #d9c6bd;
+    --err-bg: #fde2e4;
+    --err-ink: #b3202e;
+    --brand: #9d6a52;
+    --brand-hover: #8a5a44;
+    --on-brand: #ffffff;
+    background: #fff6f2;
+    color: var(--ink);
+}
+
+.form-box select,
+.form-box input {
+    color-scheme: light;
+}
+
+/* Kotak cari produk di katalog */
+.cari-produk input {
+    width: min(380px, 100%);
 }

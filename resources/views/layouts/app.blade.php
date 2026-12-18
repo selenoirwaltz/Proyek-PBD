@@ -17,33 +17,30 @@
     // idrole: 1 = staff, 2 = admin, 3 = customer, 4 = kasir
     $role = session('user_role');
 
-    // item menu Master Data yang boleh dilihat role ini: [label, role yang boleh]
     $master = collect([
         'satuan' => ['Satuan', [1, 2]],
         'vendor' => ['Vendor', [1, 2]],
         'barang' => ['Barang', [1, 2, 3]],
         'role'   => ['Role', [2]],
         'user'   => ['User', [2]],
+        'marginpenjualan' => ['Margin Penjualan', [2]],
     ])->filter(fn ($m) => in_array($role, $m[1]));
 @endphp
 
 <header class="topbar">
     <span class="brand">Bake Your Own</span>
-
-    {{-- Menu tampil sesuai role (session user_role) --}}
     <nav class="nav">
-        @if ($master->isNotEmpty())
+        @if ($role == 3)
+            <div class="nav-item"><a class="nav-link {{ $is('barang.*') }}" href="{{ route('barang.index') }}">Produk</a></div>
+        @elseif ($master->isNotEmpty())
             <div class="nav-item has-menu">
-                <button type="button" class="nav-link {{ $is('satuan.*', 'vendor.*', 'barang.*', 'role.*', 'user.*') }}">Master Data</button>
+                <button type="button" class="nav-link {{ $is('satuan.*', 'vendor.*', 'barang.*', 'role.*', 'user.*', 'marginpenjualan.*') }}">Master Data</button>
                 <div class="menu">
                     @foreach ($master as $menu => $m)
                         <a class="{{ $is($menu . '.*') }}" href="{{ route($menu . '.index') }}">{{ $m[0] }}</a>
                     @endforeach
                 </div>
             </div>
-        @endif
-        @if (in_array($role, [2]))
-            <div class="nav-item"><a class="nav-link {{ $is('marginpenjualan.*') }}" href="{{ route('marginpenjualan.index') }}">Margin Penjualan</a></div>
         @endif
         @if (in_array($role, [2, 3, 4]))
             <div class="nav-item"><a class="nav-link {{ $is('penjualan.*') }}" href="{{ route('penjualan.index') }}">{{ $role == 3 ? 'Pembelian Saya' : 'Penjualan' }}</a></div>

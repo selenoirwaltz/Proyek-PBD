@@ -62,9 +62,13 @@ class VendorController extends Controller
     public function destroy(string $id)
     {
         try {
-            DB::statement('CALL sp_deletevendor (?)', [$id]);
+            $hasil = DB::select('CALL sp_deletevendor (?)', [$id]);
         } catch (\Throwable $e) {
             return back()->withErrors(['db' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withErrors(['db' => $hasil[0]->pesan]);
         }
 
         return redirect()->route('vendor.index')->with('success', 'Data vendor berhasil dihapus');

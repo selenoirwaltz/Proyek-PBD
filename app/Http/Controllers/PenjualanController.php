@@ -39,16 +39,26 @@ class PenjualanController extends Controller
         }
 
         try {
-            $id = DB::transaction(function () use ($items) {
-                DB::statement('CALL sp_insert_penjualan (?)', [session('auth.iduser')]);
-                $id = DB::selectOne('SELECT LAST_INSERT_ID() AS id')->id;
+            DB::beginTransaction();
 
-                foreach ($items as $idbarang => $jumlah) {
-                    DB::statement('CALL sp_insert_detail_penjualan (?, ?, ?)', [$id, (int) $idbarang, $jumlah]);
+            $hasil = DB::select('CALL sp_insert_penjualan (?)', [session('auth.iduser')]);
+            if ($hasil[0]->pesan != 'OK') {
+                DB::rollBack();
+                return back()->withInput()->withErrors(['qty' => $hasil[0]->pesan]);
+            }
+            $id = DB::selectOne('SELECT LAST_INSERT_ID() AS id')->id;
+
+            foreach ($items as $idbarang => $jumlah) {
+                $hasil = DB::select('CALL sp_insert_detail_penjualan (?, ?, ?)', [$id, (int) $idbarang, $jumlah]);
+                if ($hasil[0]->pesan != 'OK') {
+                    DB::rollBack();
+                    return back()->withInput()->withErrors(['qty' => $hasil[0]->pesan]);
                 }
-                return $id;
-            });
+            }
+
+            DB::commit();
         } catch (\Throwable $e) {
+            DB::rollBack();
             return back()->withInput()->withErrors(['qty' => $this->pesanDb($e)]);
         }
 
@@ -80,9 +90,13 @@ class PenjualanController extends Controller
         ]);
 
         try {
-            DB::statement('CALL sp_insert_detail_penjualan (?, ?, ?)', [$id, $request->idbarang, $request->jumlah]);
+            $hasil = DB::select('CALL sp_insert_detail_penjualan (?, ?, ?)', [$id, $request->idbarang, $request->jumlah]);
         } catch (\Throwable $e) {
             return back()->withInput()->withErrors(['jumlah' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withInput()->withErrors(['jumlah' => $hasil[0]->pesan]);
         }
 
         return back()->with('success', 'Barang ditambahkan ke transaksi');

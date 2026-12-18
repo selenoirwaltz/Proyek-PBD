@@ -56,9 +56,13 @@ class PengadaanController extends Controller
         ]);
 
         try {
-            DB::statement('CALL sp_insert_detail_pengadaan (?, ?, ?)', [$id, $request->idbarang, $request->jumlah]);
+            $hasil = DB::select('CALL sp_insert_detail_pengadaan (?, ?, ?)', [$id, $request->idbarang, $request->jumlah]);
         } catch (\Throwable $e) {
             return back()->withInput()->withErrors(['jumlah' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withInput()->withErrors(['jumlah' => $hasil[0]->pesan]);
         }
 
         return back()->with('success', 'Barang ditambahkan ke pengadaan');
@@ -69,9 +73,13 @@ class PengadaanController extends Controller
         $request->validate(['status' => 'required|in:B']);
 
         try {
-            DB::statement('CALL sp_update_status_pengadaan (?, ?)', [$id, $request->status]);
+            $hasil = DB::select('CALL sp_update_status_pengadaan (?, ?)', [$id, $request->status]);
         } catch (\Throwable $e) {
             return back()->withErrors(['status' => $this->pesanDb($e)]);
+        }
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withErrors(['status' => $hasil[0]->pesan]);
         }
 
         return back()->with('success', 'Status pengadaan diubah menjadi Batal');

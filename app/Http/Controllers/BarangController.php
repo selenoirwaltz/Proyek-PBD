@@ -76,7 +76,12 @@ class BarangController extends Controller
 
     public function destroy(string $id)
     {
-        DB::statement('CALL sp_deletebarang (?)', [$id]);
+        $hasil = DB::select('CALL sp_deletebarang (?)', [$id]);
+
+        if ($hasil[0]->pesan != 'OK') {
+            return back()->withErrors(['db' => $hasil[0]->pesan]);
+        }
+
         return redirect()->route('barang.index')->with('success', 'Data Berhasil Dihapus');
     }
 }
